@@ -1,6 +1,6 @@
 # Infinite Merge
 
-Native offline classic 2048 for iOS. Version 1.0.0, build 1.
+Native offline classic 2048 for iOS. Version 1.0.0, build 2.
 
 - Bundle ID: `com.midsubspace.infinitemerge`
 - Minimum iOS: 16.0
@@ -26,7 +26,10 @@ GitHub Actions runs on main pushes or manual dispatch. XcodeGen generates the pr
 | Low | Multiple undo, shareable score cards, iCloud sync and localization |
 
 ## Changelog
-### 1.0.0
+### 1.0.0 build 2
+Fix Swift stored-property initialization error in GameStore. Build 1 failed during compilation; build 2 verification pending.
+
+### 1.0.0 build 1
 Initial classic game, persistence, statistics, settings, tests and unsigned IPA workflow. Build and device verification pending.
 
 Independent implementation inspired by Gabriele Cirulli's original 2048 (https://play2048.co/).

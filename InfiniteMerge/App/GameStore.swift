@@ -10,7 +10,7 @@ import UIKit
  init() {
  if let data=UserDefaults.standard.data(forKey:key), let saved=try? JSONDecoder().decode(StoredGame.self,from:data), saved.current.cells.count==16, saved.previous == nil || saved.previous?.cells.count==16 {
  engine=GameEngine(snapshot:saved.current,previous:saved.previous,bestScore:saved.bestScore); gamesPlayed=saved.gamesPlayed; bestTile=saved.bestTile
- } else { engine=GameEngine(); gamesPlayed=1; bestTile=engine.snapshot.cells.max() ?? 0 }
+ } else { let initialEngine = GameEngine(); engine=initialEngine; gamesPlayed=1; bestTile=initialEngine.snapshot.cells.max() ?? 0 }
  persist()
  }
  func move(_ direction:MoveDirection) {
