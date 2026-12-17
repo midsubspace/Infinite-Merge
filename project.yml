@@ -1,0 +1,30 @@
+name: InfiniteMerge
+options:
+  deploymentTarget:
+    iOS: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    MARKETING_VERSION: '1.0.0'
+    CURRENT_PROJECT_VERSION: '1'
+    TARGETED_DEVICE_FAMILY: '1,2'
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_UILaunchScreen_Generation: YES
+targets:
+  InfiniteMerge:
+    type: application
+    platform: iOS
+    sources: [InfiniteMerge]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.midsubspace.infinitemerge
+        INFOPLIST_KEY_CFBundleDisplayName: Infinite Merge
+  InfiniteMergeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [InfiniteMergeTests]
+    dependencies:
+      - target: InfiniteMerge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.midsubspace.infinitemerge.tests

@@ -1,0 +1,25 @@
+name: iOS Build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build unsigned app
+        run: xcodebuild -project InfiniteMerge.xcodeproj -scheme InfiniteMerge -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/InfiniteMerge.app Payload/
+          zip -qr InfiniteMerge-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InfiniteMerge-unsigned-ipa
+          path: InfiniteMerge-unsigned.ipa
